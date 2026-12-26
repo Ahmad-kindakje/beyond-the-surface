@@ -6,12 +6,19 @@ import { getPosts } from '../posts.js';
 const posts = (await getPosts()).slice(0, 5);
 ---
 <Base>
-  <h1>Notes on understanding what lies underneath</h1>
-  <div>
+  <section class="hero">
+    <div>
+      <h1>Ahmad</h1>
+      <p>Informatics engineering student at Homs University, focused on artificial intelligence and ML systems. I learn by experimenting and by understanding how things work underneath.</p>
+      <a href={url('about/')}>More about me</a>
+    </div>
+    <img src="https://github.com/Ahmad-kindakje.png?size=352" alt="Portrait of Ahmad" width="176" height="176" />
+  </section>
+  <div class="grid">
     {Object.entries(SECTIONS).map(([id, s]) => (
-      <a class="layer" href={url(`sections/${id}/`)}><h2>{s.title}</h2><p>{s.blurb}</p></a>
+      <a class="card" href={url(`sections/${id}/`)}><h2>{s.title}</h2><p>{s.blurb}</p></a>
     ))}
   </div>
-  <h2>Latest articles</h2>
-  <PostList posts={posts} />
+  {posts.length > 0 && <h2>Latest writing</h2>}
+  {posts.length > 0 && <PostList posts={posts} />}
 </Base>

@@ -1,6 +1,7 @@
 export const SECTIONS = {
-  technical: { title: 'Technical deep dives', blurb: 'Concepts I take apart until I understand how they work.' },
-  ai: { title: 'AI, society and future', blurb: 'Where artificial intelligence is going and what it changes.' },
-  ideas: { title: 'Ideas and perspectives', blurb: 'Intelligence, science, philosophy and civilization.' },
+  technical: { title: 'Deep dives', blurb: 'Computer science, mathematics and systems, studied closely.' },
+  security: { title: 'Security notes', blurb: 'How software breaks, and how to protect it.' },
+  research: { title: 'Research notes', blurb: 'Readings and summaries of research.' },
+  perspectives: { title: 'Vision', blurb: 'Ideas and views on where technology is going.' },
 };
 export const url = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;

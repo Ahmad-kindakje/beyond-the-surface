@@ -9,7 +9,9 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 <Base title={post.data.title}>
+  <article>
   <h1>{post.data.title}</h1>
   <small>{formatDate(post.data.date)}, {post.data.type}, {readingTime(post.body)} min read</small>
   <Content />
+  </article>
 </Base>

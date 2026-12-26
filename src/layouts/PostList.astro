@@ -3,12 +3,12 @@ import { url } from '../site.js';
 import { formatDate, readingTime } from '../posts.js';
 const { posts } = Astro.props;
 ---
-{posts.length === 0 && <p>No articles here yet.</p>}
+{posts.length === 0 && <p>The first article is on its way.</p>}
 <ul class="posts">
   {posts.map((p) => (
-    <li>
-      <a href={url(`posts/${p.id}/`)}>{p.data.title}</a><br />
+    <li><a class="card" href={url(`posts/${p.id}/`)}>
+      <h3>{p.data.draft ? '[Draft] ' : ''}{p.data.title}</h3>
       <small>{formatDate(p.data.date)}, {p.data.type}, {readingTime(p.body)} min read</small>
-    </li>
+    </a></li>
   ))}
 </ul>
