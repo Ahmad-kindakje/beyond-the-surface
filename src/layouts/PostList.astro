@@ -1,0 +1,14 @@
+---
+import { url } from '../site.js';
+import { formatDate, readingTime } from '../posts.js';
+const { posts } = Astro.props;
+---
+{posts.length === 0 && <p>No articles here yet.</p>}
+<ul class="posts">
+  {posts.map((p) => (
+    <li>
+      <a href={url(`posts/${p.id}/`)}>{p.data.title}</a><br />
+      <small>{formatDate(p.data.date)}, {p.data.type}, {readingTime(p.body)} min read</small>
+    </li>
+  ))}
+</ul>

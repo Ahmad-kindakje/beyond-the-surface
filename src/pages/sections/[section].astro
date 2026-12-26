@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../layouts/PostList.astro';
+import { SECTIONS } from '../../site.js';
+import { getPosts } from '../../posts.js';
+export const getStaticPaths = () => Object.keys(SECTIONS).map((section) => ({ params: { section } }));
+const { section } = Astro.params;
+const posts = (await getPosts()).filter((p) => p.data.section === section);
+---
+<Base title={SECTIONS[section].title}>
+  <h1>{SECTIONS[section].title}</h1>
+  <p>{SECTIONS[section].blurb}</p>
+  <PostList posts={posts} />
+</Base>

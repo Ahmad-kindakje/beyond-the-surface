@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../layouts/PostList.astro';
+import { SECTIONS, url } from '../site.js';
+import { getPosts } from '../posts.js';
+const posts = (await getPosts()).slice(0, 5);
+---
+<Base>
+  <h1>Notes on understanding what lies underneath</h1>
+  <div>
+    {Object.entries(SECTIONS).map(([id, s]) => (
+      <a class="layer" href={url(`sections/${id}/`)}><h2>{s.title}</h2><p>{s.blurb}</p></a>
+    ))}
+  </div>
+  <h2>Latest articles</h2>
+  <PostList posts={posts} />
+</Base>

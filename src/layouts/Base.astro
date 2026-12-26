@@ -1,0 +1,41 @@
+---
+import { SECTIONS, url } from '../site.js';
+const { title = 'Beyond the Surface' } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:wght@400;600&display=swap" />
+</head>
+<body>
+  <header>
+    <a class="brand" href={url()}>Beyond the Surface</a>
+    <nav>
+      {Object.entries(SECTIONS).map(([id, s]) => <a href={url(`sections/${id}/`)}>{s.title}</a>)}
+      <a href={url('about/')}>About</a>
+    </nav>
+  </header>
+  <main><slot /></main>
+</body>
+</html>
+<style is:global>
+  :root { --bg:#f3f7f7; --ink:#0f2a33; --muted:#4f6b73; --link:#08667a; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#08171d; --ink:#e2eef0; --muted:#93adb4; --link:#6fd0dc; } }
+  body { margin:0; background:var(--bg); color:var(--ink); font:1.075rem/1.7 Literata, Georgia, serif; }
+  header, main { max-width:44rem; margin:auto; padding:1.25rem; }
+  h1, h2, h3, .brand { font-family:'Bricolage Grotesque', system-ui, sans-serif; line-height:1.2; }
+  .brand { font-size:1.3rem; font-weight:800; color:var(--ink); text-decoration:none; }
+  nav { display:flex; flex-wrap:wrap; gap:.25rem 1.25rem; font-size:.95rem; }
+  a { color:var(--link); }
+  small { color:var(--muted); }
+  pre { padding:1rem; overflow-x:auto; border-radius:6px; }
+  img { max-width:100%; }
+  .layer { display:block; padding:1.25rem 1.5rem; color:#fff; text-decoration:none; }
+  .layer h2 { margin:0; } .layer p { margin:.25rem 0 0; }
+  .layer:nth-child(1) { background:#12788a; } .layer:nth-child(2) { background:#0d5468; } .layer:nth-child(3) { background:#082f42; }
+  .layer:hover h2 { text-decoration:underline; }
+  ul.posts { list-style:none; padding:0; } ul.posts li { margin-bottom:1.25rem; }
+</style>
