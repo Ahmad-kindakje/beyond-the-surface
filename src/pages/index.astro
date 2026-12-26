@@ -8,11 +8,11 @@ const posts = (await getPosts()).slice(0, 5);
 <Base>
   <section class="hero">
     <div>
-      <h1>Ahmad</h1>
+      <h1>Ahmad Qandaqji</h1>
       <p>Informatics engineering student at Homs University, focused on artificial intelligence and ML systems. I learn by experimenting and by understanding how things work underneath.</p>
       <a href={url('about/')}>More about me</a>
     </div>
-    <img src="https://github.com/Ahmad-kindakje.png?size=352" alt="Portrait of Ahmad" width="176" height="176" />
+    <img src={url("avatar.jpg")} alt="Portrait of Ahmad Qandaqji" width="176" height="176" />
   </section>
   <div class="grid">
     {Object.entries(SECTIONS).map(([id, s]) => (

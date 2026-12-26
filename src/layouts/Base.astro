@@ -2,7 +2,7 @@
 import 'katex/dist/katex.min.css';
 import '../styles.css';
 import { SECTIONS, url } from '../site.js';
-const { title = 'Ahmad | Beyond the Surface' } = Astro.props;
+const { title = 'Ahmad Qandaqji | Beyond the Surface' } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -27,7 +27,7 @@ const { title = 'Ahmad | Beyond the Surface' } = Astro.props;
     </nav>
   </header>
   <main class="wrap"><slot /></main>
-  <footer class="wrap">© 2026 Ahmad · <a href="https://github.com/Ahmad-kindakje">GitHub</a></footer>
+  <footer class="wrap">© 2026 Ahmad Qandaqji · <a href="https://github.com/Ahmad-kindakje">GitHub</a></footer>
   <script is:inline>
     document.getElementById('theme').onclick = () => {
       const root = document.documentElement;
